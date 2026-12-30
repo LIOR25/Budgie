@@ -106,7 +106,7 @@ button{touch-action:manipulation}
 
 /* status card */
 .status{
-  --bar1:#2fd47a;--bar2:#b6ff5e;--tone:#0b7a3b;
+  --bar1:#2fd47a;--bar2:#b6ff5e;--tone:#0b7a3b;--badge-bg:#e1ffed;
   position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;padding:20px 16px 18px;border-radius:32px;
   background:
     radial-gradient(circle at 88% 12%,rgba(255,255,255,.16) 0 46px,transparent 47px),
@@ -115,10 +115,11 @@ button{touch-action:manipulation}
   box-shadow:0 9px 0 #3b2b99,0 18px 30px rgba(58,29,110,.25);
 }
 .status::before{content:"";position:absolute;z-index:-1;inset:0 0 auto 0;height:46%;background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,0));border-radius:32px 32px 50% 50%/32px 32px 26px 26px}
-.status[data-state="careful"]{--bar1:#ffb020;--bar2:#ffe14d;--tone:#8f4b00}
-.status[data-state="danger"]{--bar1:#ff7a1a;--bar2:#ff4d6a;--tone:#b3261e}
-.status[data-state="over"]{--bar1:#ff4d5e;--bar2:#ff2d8a;--tone:#a3141f}
-.status[data-state="empty"]{--bar1:#7fd0ff;--bar2:#c2f3ff;--tone:#2a4fa8}
+.status[data-state="fire"]{--bar1:#ffd93d;--bar2:#ffb020;--tone:#8f4b00;--badge-bg:#fff4cc}
+.status[data-state="careful"]{--bar1:#ffb020;--bar2:#ff8c42;--tone:#8f4b00;--badge-bg:#ffecd6}
+.status[data-state="danger"]{--bar1:#ff7a1a;--bar2:#ff4d6a;--tone:#b3261e;--badge-bg:#ffe3e6}
+.status[data-state="over"]{--bar1:#ff4d5e;--bar2:#ff2d8a;--tone:#a3141f;--badge-bg:#ffe0e7}
+.status[data-state="empty"]{--bar1:#7fd0ff;--bar2:#c2f3ff;--tone:#2a4fa8;--badge-bg:#e1f7ff}
 .month-line{font-size:14px;font-weight:700;opacity:.95}
 .label{margin-top:6px;font-size:15px;font-weight:700;opacity:.95}
 .balance{display:block;margin:0 auto;font-size:clamp(46px,15vw,70px);font-weight:900;line-height:1.1;text-shadow:0 4px 0 rgba(25,8,80,.35);letter-spacing:-1px}
@@ -137,8 +138,8 @@ button{touch-action:manipulation}
 .bar.flash-down{animation:flashDown .7s}
 .bar.flash-up{animation:flashUp .8s}
 .badge{
-  display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 16px 8px 12px;border-radius:999px;background:#fff;color:var(--tone);
-  font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(25,8,80,.3);text-align:start;
+  display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 16px 8px 12px;border-radius:999px;background:var(--badge-bg);color:var(--tone);
+  font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(25,8,80,.3);text-align:start;transition:background-color .25s,color .25s;
 }
 .badge .icn{width:24px;height:24px}
 .badge.pop{animation:pop .5s}

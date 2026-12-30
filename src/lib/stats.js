@@ -18,8 +18,8 @@ export function computeStats(tx, now = new Date()) {
   if (inc <= 0) st = 'empty'
   else if (balance < 0) st = 'over'
   else {
-    const ahead = flexBudget > 0 ? flexSpent / flexBudget - monthFrac : 1
-    st = ahead <= 0.08 ? 'fire' : ahead <= 0.22 ? 'careful' : 'danger'
+    const spentPct = flexBudget > 0 ? flexSpent / flexBudget : 1
+    st = spentPct < monthFrac * 0.6 ? 'fire' : spentPct < monthFrac * 0.9 ? 'careful' : 'danger'
   }
   const clamp = (v) => Math.max(0, Math.min(1, v))
   return {
