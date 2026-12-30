@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { computeStats } from './lib/stats'
 import { addTxs, defaults, load, save, withDemo, withoutDemo } from './lib/store'
 import { money, sameMonth, signedAmt } from './lib/format'
@@ -37,6 +37,10 @@ export default function App() {
   const saveWarned = useRef(false)
 
   useKeyboardViewport()
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = state.dark ? 'dark' : 'light'
+  }, [state.dark])
 
   const showToast = useCallback((content, ids) => { setToast({ content, ids: ids || null, n: ++counter.current }) }, [])
 
@@ -144,6 +148,10 @@ export default function App() {
       setSoundEnabled(next)
       apply({ ...cur, sound: next })
       if (next) sfx.earn()
+    },
+    toggleDark: () => {
+      const cur = stateRef.current
+      apply({ ...cur, dark: !cur.dark })
     },
     toggleDemo: (on) => apply(on ? withDemo(stateRef.current) : withoutDemo(stateRef.current)),
     askReset: () => openSheet('confirm', {

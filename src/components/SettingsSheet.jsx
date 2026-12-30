@@ -46,6 +46,7 @@ export default function SettingsSheet({ state, actions }) {
       <h3>חוזרים כל חודש</h3>
       {state.rec.map((r) => <Row key={r.id} item={r} kind="rec" onAmt={actions.setAmount} />)}
       <h3>כללי</h3>
+      <div className="row"><span className="rl">מצב כהה</span><Switch checked={state.dark} label="מצב כהה" onClick={actions.toggleDark} /></div>
       <div className="row"><span className="rl">צלילים</span><Switch checked={state.sound} label="צלילים" onClick={actions.toggleSound} /></div>
       <div className="row"><span className="rl">נתוני הדגמה</span><Switch checked={demoOn} label="נתוני הדגמה" onClick={() => actions.toggleDemo(!demoOn)} /></div>
       <div className="btn-row"><button className="btn c-red" onClick={actions.askReset}>איפוס כל הנתונים</button></div>
