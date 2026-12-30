@@ -258,6 +258,10 @@ button{touch-action:manipulation}
 .cat.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,#fff)}
 .cat:active .ico{transform:scale(.92)}
 .cats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.other-label-wrap{display:block;margin:-6px 0 14px;text-align:center;font-size:14px;font-weight:700}
+.other-label-wrap span{display:block;margin-bottom:6px}
+.other-label{width:100%;min-height:46px;border:3px solid #e4dcff;border-radius:16px;background:#faf7ff;padding:8px 12px;font-size:16px;text-align:center;outline:none}
+.other-label:focus{border-color:var(--purple)}
 
 .row{display:flex;align-items:center;gap:12px;padding:6px 0}
 .row .ico{width:40px;height:40px}
