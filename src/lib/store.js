@@ -5,7 +5,7 @@ const KEY = 'budgie.v1'
 
 export function defaults() {
   return {
-    v: 1, nid: 1, tx: [], sound: true, demo: false,
+    v: 1, nid: 1, tx: [], sound: true, dark: false, demo: false,
     chips: [
       { id: 'c1', cat: 'coffee',  label: 'קפה',   amt: 15 },
       { id: 'c2', cat: 'snack',   label: 'פינוק', amt: 25 },
@@ -67,6 +67,7 @@ export function load() {
         s.rec = Array.isArray(s.rec) ? s.rec.filter((c) => c && CATS[c.cat] && Number.isFinite(c.amt)) : d.rec
         s.nid = Math.max(Number.isFinite(s.nid) ? s.nid : 1, ...s.tx.map((x) => (x.id || 0) + 1))
         s.sound = s.sound !== false
+        s.dark = s.dark === true
         return s
       }
     }

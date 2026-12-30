@@ -11,6 +11,7 @@ export default function AddSheet({ close, onSubmit }) {
   const [type, setType] = useState('e')
   const [cat, setCat] = useState(null)
   const [text, setText] = useState('')
+  const [otherLabel, setOtherLabel] = useState('')
   const inputRef = useRef(null)
   const v = parseAmount(text)
   const cats = type === 'e' ? EXP_CATS : INC_CATS
@@ -24,7 +25,7 @@ export default function AddSheet({ close, onSubmit }) {
   const submit = () => {
     if (!(v > 0)) return
     const k = cat || (type === 'e' ? 'other' : 'income')
-    const label = cat ? CATS[cat].label : type === 'e' ? 'הוצאה' : 'הכנסה'
+    const label = cat === 'other' ? otherLabel.trim() || CATS.other.label : cat ? CATS[cat].label : type === 'e' ? 'הוצאה' : 'הכנסה'
     close()
     onSubmit({ t: type, amt: v, cat: k, label })
   }
@@ -56,6 +57,13 @@ export default function AddSheet({ close, onSubmit }) {
           </button>
         ))}
       </div>
+      {type === 'e' && cat === 'other' && (
+        <label className="other-label-wrap">
+          <span>תיאור ההוצאה</span>
+          <input className="other-label" type="text" autoComplete="off" maxLength={60} placeholder="אחר"
+            aria-label="תיאור ההוצאה" value={otherLabel} onChange={(e) => setOtherLabel(e.target.value)} />
+        </label>
+      )}
       <button className={`btn lg go ${type === 'e' ? 'c-pink' : 'c-green'}`} id="add-go" disabled={!(v > 0)} onClick={submit}>
         {v > 0 ? <>{type === 'e' ? 'הוסף הוצאה' : 'הוסף הכנסה'} <Num n={v} /></> : 'הקלידו סכום או בחרו מהכפתורים'}
       </button>

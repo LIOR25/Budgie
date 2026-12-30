@@ -19,8 +19,8 @@ export const CONFETTI = ['#ff5ca8', '#ffa31a', '#ffd93d', '#2fc77a', '#4aa8ff', 
 // status -> [icon, badge text]
 export const MSG = {
   empty:   ['sparkles', 'מוכנים להתחיל? הוסיפו הכנסה'],
-  fire:    ['flame', 'בוער! מקדימים את הקצב'],
-  careful: ['alert', 'שימו לב! מתקרבים לקצב גבוה'],
-  danger:  ['alert', 'זהירות! מוציאים מהר מדי'],
+  fire:    ['flame', 'אש! שליטה מלאה בתקציב'],
+  careful: ['flame', 'איזון יפה עד כה'],
+  danger:  ['alert', 'זהירות! קרוב מדי לקו האדום'],
   over:    ['skull', 'המשחק נגמר - חרגתם מהתקציב, בואו נתאושש'],
 }
